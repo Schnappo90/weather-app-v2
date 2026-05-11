@@ -25,20 +25,6 @@ export const renderWeather = (
   isCelsius
 ) => {
   const section = document.querySelector('.current-weather');
-  //   elements.weatherIcon.src = animatedIcons[conditions];
-  //   elements.background.style.backgroundImage = `url(${bg[conditions]})`
-
-  //   elements.cityDisplay.textContent = formatCityName(city);
-  //   elements.currentTemperatureDisplay.textContent = convertTemperature(
-  //     isCelsius,
-  //     currentTemp
-  //   );
-  //   if (isToday(new Date(date))) {
-  //     elements.time.textContent = `${formatMainDate(date)}, ${format(Date.now(), 'K:m bbb')}`;
-  //   } else {
-  //     elements.time.textContent = formatMainDate(date);
-  //   }
-  //   elements.currentTemperatureDisplay.setAttribute('value', currentTemp);
 
   section.innerHTML = `
     <div class="current-weather__display-left">
@@ -81,6 +67,8 @@ export const renderWeather = (
     </div>
   `;
 
+  section.style.backgroundImage = `url(${bg[conditions]})`;
+
   document.querySelector(
     '.metric-card--humidity .metric-card__value'
   ).textContent = formatPercentage(humidity);
@@ -93,37 +81,5 @@ export const renderWeather = (
     '.metric-card--precipitation .metric-card__value'
   ).textContent = formatPercentage(precipProb);
 
-  //   elements.weatherDescriptionDisplay.textContent = conditions;
-  //   elements.minTempDisplay.textContent = convertTemperature(isCelsius, tempMin);
-  //   elements.minTempDisplay.setAttribute('value', tempMin);
-
-  //   elements.maxTempDisplay.textContent = convertTemperature(isCelsius, tempMax);
-  //   elements.maxTempDisplay.setAttribute('value', tempMax);
 };
 
-// const elements = {
-//   section: document.querySelector('.current-weather'),
-//   time: document.querySelector('.current-weather__local-time'),
-//   weatherIcon: document.querySelector('.current-weather__main-icon'),
-//   cityDisplay: document.querySelector('.current-weather__city'),
-//   weatherDescriptionDisplay: document.querySelector(
-//     '.current-weather__condition'
-//   ),
-//   currentTemperatureDisplay: document.querySelector(
-//     '.current-weather__temperature'
-//   ),
-//   humidityDisplay: document.querySelector(
-//     '.metric-card--humidity .metric-card__value'
-//   ),
-//   windSpeedDisplay: document.querySelector(
-//     '.metric-card--wind .metric-card__value'
-//   ),
-//   feelsLikeDisplay: document.querySelector(
-//     '.metric-card--feels-like .metric-card__value'
-//   ),
-//   precipitationDisplay: document.querySelector(
-//     '.metric-card--precipitation .metric-card__value'
-//   ),
-//   minTempDisplay: document.querySelector('.temperature-range__value-min'),
-//   maxTempDisplay: document.querySelector('.temperature-range__value-max'),
-// };

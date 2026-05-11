@@ -7,6 +7,7 @@ import { getCurrentTimeStamp } from './utils/format.js';
 import { isBefore } from 'date-fns';
 import { formatTime } from './utils/format.js';
 import loading from './icons/icon-loading.svg';
+import { WeatherMetrics } from './weatherMetricsCard.js';
 
 let isCelsius = true;
 let currentWeatherData = null;
@@ -72,6 +73,10 @@ const getData = async (city) => {
       `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${city}?key=N9V6Y68ZMC9FN5A59E2FJ2HJ9`
     );
 
+    if(response.status === 400) {
+        throw new Error("Cannot find location");
+    }
+
     const data = await response.json();
     console.log('Orginal Data object: ', data);
 
@@ -90,6 +95,7 @@ const hourlyForecastSection = document.querySelector(
   '.weather-hourly-forecast-list'
 );
 
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (userCityInput.value.trim() === '') return;
@@ -106,6 +112,15 @@ form.addEventListener('submit', async (e) => {
   renderWeather(currentWeatherData, isCelsius);
   forecastSection.innerHTML = '';
   hourlyForecastSection.innerHTML = '';
+
+  // =================== TESTING =========================
+
+console.log("TESTING: ", currentWeatherData)
+const weatherMetricsSection = document.querySelector('.weather-metrics')
+weatherMetricsSection.innerHTML = WeatherMetrics(currentWeatherData, isCelsius)
+
+
+//  =================== TESTING =========================
 
   currentWeatherData.days.forEach((day, index) => {
     if (index >= 7) return;
@@ -137,6 +152,42 @@ form.addEventListener('submit', async (e) => {
 hourlyForecastSection.addEventListener('click', (e) => {
   const target = e.target.closest('.last-list-item');
   if (!target) return;
+
+  const selectedIndex = 1;
+  const day = currentWeatherData.days[selectedIndex];
+
+  // console.log("current weather: ", currentWeatherData)
+  // console.log("Selected weather: ", day)
+
+  selectedDay = {
+    city: currentWeatherData.city,
+    currentTemp: day.temp,
+    date: day.datetime,
+    hours: day.hours,
+    humidity: day.humidity,
+    windSpeed: day.windspeed,
+    feelsLike: day.feelslike,
+    conditions: day.conditions,
+    precipProb: day.precipprob,
+    tempMin: day.tempmin,
+    tempMax: day.tempmax,
+    timezone: currentWeatherData.timezone,
+  };
+
+
+  renderWeather(selectedDay,isCelsius)
+
+const startOfCurrentHour = new Date();
+  startOfCurrentHour.setMinutes(0, 0, 0);
+
+    currentWeatherData.days[1].hours.forEach((hour, index) => {
+    const hourDate = new Date(hour.datetimeEpoch * 1000);
+
+    if (isBefore(hourDate, startOfCurrentHour)) return;
+    hourlyForecastSection.append(renderHourlyForecast(isCelsius, hour, index));
+    // console.log(currentWeatherData)
+  });
+
   console.log(currentWeatherData.days[1]);
   //Render tomorrow's data
 });
@@ -194,7 +245,7 @@ forecastList.addEventListener('click', (e) => {
 
   renderWeather(selectedDay, isCelsius);
 
-  //   console.log("test: ", selectedDay.hours)
+    console.log("test: ", selectedDay)
 
   // console.log(selectedDay)
   // console.log(selectedDay.hours)

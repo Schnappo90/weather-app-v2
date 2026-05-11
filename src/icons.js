@@ -12,9 +12,15 @@ import thunder from './animated/thunder.svg';
 import clear from './animated/day.svg';
 import cloudyNight from './animated/cloudy-night-3.svg';
 import clearNight from './animated/night.svg';
-import bgOvercast from './images/overcast.png'
-import bgRain from './images/rain.png'
-import bgClear from './images/clear.jpg'
+
+import clearNightBG from "./backgrounds/night.png"
+import clearDayBG from "./backgrounds/clear.png"
+import overcastBG from "./backgrounds/overcast.png"
+import partiallyCloudytBG from "./backgrounds/partiallycloudy.png"
+import rainBG from "./backgrounds/rain.png"
+import rainOvercastBG from "./backgrounds/rainovercast.png"
+import thunderBG from "./backgrounds/thunder.png"
+
 
 
 export const icons = {
@@ -27,12 +33,12 @@ export const icons = {
 };
 
 export const bg = {
-  Clear: bgClear,
-  Overcast: bgOvercast,
-  'Partially cloudy': bgOvercast,
-  'Rain, Overcast': bgRain,
-  'Rain, Partially cloudy': bgRain,
-  Thunderstorm: bgOvercast,
+  Clear: clearDayBG,
+  Overcast: overcastBG,
+  'Partially cloudy': partiallyCloudytBG,
+  'Rain, Overcast': rainOvercastBG,
+  'Rain, Partially cloudy': rainBG,
+  Thunderstorm: thunderBG,
 }
 
 export const animatedIcons = {

@@ -7,12 +7,44 @@ import { getCurrentTimeStamp } from './utils/format.js';
 import { isBefore } from 'date-fns';
 import { formatTime } from './utils/format.js';
 import loading from './icons/icon-loading.svg';
-import { WeatherMetrics } from './weatherMetricsCard.js';
+import { rawMockData } from '../public/mockData.js';
+import { renderHero } from './renderHero.js';
+import { WeatherMetrics } from './renderWeatherMetrics.js';
+import { renderHomePage } from './renderHomePage.js';
 
+renderHomePage()
+
+const IS_DEV = true;
 let isCelsius = true;
 let currentWeatherData = null;
 let city;
 let selectedDay;
+
+const getData = async (city) => {
+  try {
+    if(IS_DEV) {
+        return processWeatherData(rawMockData)
+    } else {
+
+        const response = await fetch(
+          `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${city}?key=N9V6Y68ZMC9FN5A59E2FJ2HJ9`
+        );
+    
+        if(response.status === 400) {
+            throw new Error("Cannot find location");
+        }
+    
+        const data = await response.json();
+        console.log('Orginal Data object: ', data);
+    
+        return processWeatherData(data);
+    }
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+
 
 function removeSkeleton() {
   const cards = document.querySelectorAll('.skeleton');
@@ -42,51 +74,6 @@ function addSkeleton() {
   `;
 }
 
-function getGeolocation() {
-  return new Promise((resolve, reject) => {
-    if(!navigator.geolocation) {
-        reject(new Error("Geolocation is not supported by your browser"))
-    } else {
-        navigator.geolocation.getCurrentPosition(
-          (position) => resolve(position.coords),
-          (error) => reject(error)
-        );
-    }
-  });
-}
-
-async function getCityName() {
-    try {
-      const coords = await getGeolocation();
-      const url = `https://api-bdc.net/data/reverse-geocode-client?latitude=${coords.latitude}&longitude=${coords.longitude}`
-      
-      const res = await fetch(url);
-      const data = await res.json();
-    } catch (e){
-        console.log(e)
-    }
-}
-
-const getData = async (city) => {
-  try {
-    const response = await fetch(
-      `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${city}?key=N9V6Y68ZMC9FN5A59E2FJ2HJ9`
-    );
-
-    if(response.status === 400) {
-        throw new Error("Cannot find location");
-    }
-
-    const data = await response.json();
-    console.log('Orginal Data object: ', data);
-
-    // removeSkeleton();
-
-    return processWeatherData(data);
-  } catch (error) {
-    console.log(error);
-  }
-};
 
 const form = document.querySelector('form');
 const userCityInput = document.querySelector('input');
@@ -105,19 +92,19 @@ form.addEventListener('submit', async (e) => {
     addSkeleton();
   }, 500);
 
+  
+  currentWeatherData = await getData(city);
+
+  renderHomePage(currentWeatherData, isCelsius)
   clearTimeout(skeletonTimer); // cancel skeleton if data arrived in time
   removeSkeleton();
-
-  currentWeatherData = await getData(city);
+  
   renderWeather(currentWeatherData, isCelsius);
   forecastSection.innerHTML = '';
   hourlyForecastSection.innerHTML = '';
 
   // =================== TESTING =========================
 
-console.log("TESTING: ", currentWeatherData)
-const weatherMetricsSection = document.querySelector('.weather-metrics')
-weatherMetricsSection.innerHTML = WeatherMetrics(currentWeatherData, isCelsius)
 
 
 //  =================== TESTING =========================
@@ -249,6 +236,9 @@ forecastList.addEventListener('click', (e) => {
 
   // console.log(selectedDay)
   // console.log(selectedDay.hours)
+
+  weatherMetricsSection.innerHTML = WeatherMetrics(selectedDay, isCelsius)
+
 
   hourlyForecastSection.innerHTML = '';
   const now = new Date();

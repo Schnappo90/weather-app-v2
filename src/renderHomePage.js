@@ -1,0 +1,43 @@
+import { renderHeader } from './renderHeader.js';
+import { renderHero } from './renderHero.js';
+import { renderHourlyForecastList } from './renderHourlyForecast.js';
+import { WeatherMetrics } from './renderWeatherMetrics.js'
+import loadingIcon from './icons/icon-loading.svg';
+// import { renderForecast } from './forecastModule.js';
+
+
+export const renderHomePage = (weatherData, isCelsius) => {
+  const app = document.querySelector('.app');
+  app.innerHTML = "";
+  let content;
+  if(!weatherData) {
+
+    content = `  <section class="current-weather skeleton" aria-labelledby="current-weather-heading">
+
+                    <img class="spin" src="${loadingIcon}" alt="">
+                    <p>Loading</p>
+
+
+                </section>`
+  } else {
+ content = WeatherMetrics(weatherData, isCelsius);
+  }
+
+  app.innerHTML = `
+    ${renderHeader()}
+    ${renderHero()}
+    <main class="main-content">
+      <div class="dashboard-left">
+        ${content}
+      </div>
+      <div class="dashboard-right">
+        <section class="weather-hourly-forecast">
+          <h3>Hourly forecast</h3>
+          <ul class="weather-hourly-forecast-list">
+          ${renderHourlyForecastList(weatherData.hours, isCelsius)}
+          </ul>
+        </section>
+      </div>
+    </main>
+  `;
+};

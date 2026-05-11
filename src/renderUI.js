@@ -69,17 +69,5 @@ export const renderWeather = (
 
   section.style.backgroundImage = `url(${bg[conditions]})`;
 
-  document.querySelector(
-    '.metric-card--humidity .metric-card__value'
-  ).textContent = formatPercentage(humidity);
-  document.querySelector('.metric-card--wind .metric-card__value').textContent =
-    formatMPH(windSpeed);
-  document.querySelector(
-    '.metric-card--feels-like .metric-card__value'
-  ).textContent = convertTemperature(isCelsius, feelsLike);
-  document.querySelector(
-    '.metric-card--precipitation .metric-card__value'
-  ).textContent = formatPercentage(precipProb);
-
 };
 

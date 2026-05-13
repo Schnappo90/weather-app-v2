@@ -12,11 +12,11 @@ export function renderCurrentWeatherMain(data, isCelsius) {
         tempMax
     } = data;
 
-    console.log("Rendering: ", data)
-    console.log("Temp: ", )
     return ` 
-    <div class="current-weather">
-    <h2 id="current-weather-heading" class="visually-hidden">
+                  <section class="current-weather skeleton" aria-labelledby="current-weather-heading">
+
+                    <div class="current-weather__display-left">
+                        <h2 id="current-weather-heading" class="visually-hidden">
                             Current weather
                         </h2>
 
@@ -24,7 +24,7 @@ export function renderCurrentWeatherMain(data, isCelsius) {
                             ${formatCityName(city)}
                         </p>
                         <p class="current-weather__local-time">
-                            ${formatDate(date)}
+                            Friday 8 May 2026, 3:20pm
                         </p>
                     </div>
 
@@ -57,7 +57,7 @@ export function renderCurrentWeatherMain(data, isCelsius) {
                                     </dt>
 
                                     <dd class="temperature-range__value">
-                                        <data class="temperature-range__value-min" value="8">${convertTemperature(isCelsius, tempMin)}</data>
+                                        <data class="temperature-range__value-min" value="${tempMin}">${convertTemperature(isCelsius, tempMin)}</data>
                                     </dd>
                                 </div>
 
@@ -67,12 +67,13 @@ export function renderCurrentWeatherMain(data, isCelsius) {
                                     </dt>
 
                                     <dd class="temperature-range__value">
-                                        <data class="temperature-range__value-max" value="26">${convertTemperature(isCelsius, tempMax)}</data>
+                                        <data class="temperature-range__value-max" value="${tempMax}">${convertTemperature(isCelsius, tempMax)}</data>
                                     </dd>
                                 </div>
 
                             </dl>
                         </div>
-                      </div>  
+
+                    </div>
 `
 }

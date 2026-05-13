@@ -29,8 +29,7 @@ export const renderHomePage = (weatherData, isCelsius, index = 0) => {
     ${renderHero()}
     <main class="main-content">
       <div class="dashboard-left">
-      ${weatherData ? renderCurrentWeatherMain(weatherData, isCelsius) : "No data to display"}  
-      ${content}
+      ${weatherData ? renderCurrentWeatherMain(weatherData, isCelsius) : "No data to display"} 
       </div>
       <div class="dashboard-right">
         <section class="weather-hourly-forecast">

@@ -14,7 +14,7 @@ import { renderHomePage } from './renderHomePage.js';
 
 renderHomePage()
 
-const IS_DEV = true;
+const IS_DEV = false;
 let isCelsius = true;
 let currentWeatherData = null;
 let city;
@@ -43,7 +43,6 @@ const getData = async (city) => {
     console.log(error);
   }
 };
-
 
 
 function removeSkeleton() {
@@ -98,10 +97,7 @@ form.addEventListener('submit', async (e) => {
   renderHomePage(currentWeatherData, isCelsius)
   clearTimeout(skeletonTimer); // cancel skeleton if data arrived in time
   removeSkeleton();
-  
-  renderWeather(currentWeatherData, isCelsius);
-  forecastSection.innerHTML = '';
-  hourlyForecastSection.innerHTML = '';
+
 
   // =================== TESTING =========================
 
@@ -109,145 +105,145 @@ form.addEventListener('submit', async (e) => {
 
 //  =================== TESTING =========================
 
-  currentWeatherData.days.forEach((day, index) => {
-    if (index >= 7) return;
-    forecastSection.append(renderForecast(isCelsius, day, index));
-  });
+//   currentWeatherData.days.forEach((day, index) => {
+//     if (index >= 7) return;
+//     forecastSection.append(renderForecast(isCelsius, day, index));
+//   });
 
-  console.log("Current weather data: ", currentWeatherData);
+//   console.log("Current weather data: ", currentWeatherData);
 
-  const startOfCurrentHour = new Date();
-  startOfCurrentHour.setMinutes(0, 0, 0);
+//   const startOfCurrentHour = new Date();
+//   startOfCurrentHour.setMinutes(0, 0, 0);
 
-  currentWeatherData.days[0].hours.forEach((hour, index) => {
-    const hourDate = new Date(hour.datetimeEpoch * 1000);
+//   currentWeatherData.days[0].hours.forEach((hour, index) => {
+//     const hourDate = new Date(hour.datetimeEpoch * 1000);
 
-    if (isBefore(hourDate, startOfCurrentHour)) return;
-    hourlyForecastSection.append(renderHourlyForecast(isCelsius, hour, index));
-    // console.log(currentWeatherData)
-  });
+//     if (isBefore(hourDate, startOfCurrentHour)) return;
+//     hourlyForecastSection.append(renderHourlyForecast(isCelsius, hour, index));
+//     // console.log(currentWeatherData)
+//   });
 
-  if (hourlyForecastSection.childElementCount < 9) {
-    const p = document.createElement('p');
-    p.textContent = 'See more weather for tomorrow';
-    p.classList.add('last-list-item');
+//   if (hourlyForecastSection.childElementCount < 9) {
+//     const p = document.createElement('p');
+//     p.textContent = 'See more weather for tomorrow';
+//     p.classList.add('last-list-item');
 
-    hourlyForecastSection.append(p);
-  }
-});
+//     hourlyForecastSection.append(p);
+//   }
+// });
 
-hourlyForecastSection.addEventListener('click', (e) => {
-  const target = e.target.closest('.last-list-item');
-  if (!target) return;
+// hourlyForecastSection.addEventListener('click', (e) => {
+//   const target = e.target.closest('.last-list-item');
+//   if (!target) return;
 
-  const selectedIndex = 1;
-  const day = currentWeatherData.days[selectedIndex];
+//   const selectedIndex = 1;
+//   const day = currentWeatherData.days[selectedIndex];
 
-  // console.log("current weather: ", currentWeatherData)
-  // console.log("Selected weather: ", day)
+//   // console.log("current weather: ", currentWeatherData)
+//   // console.log("Selected weather: ", day)
 
-  selectedDay = {
-    city: currentWeatherData.city,
-    currentTemp: day.temp,
-    date: day.datetime,
-    hours: day.hours,
-    humidity: day.humidity,
-    windSpeed: day.windspeed,
-    feelsLike: day.feelslike,
-    conditions: day.conditions,
-    precipProb: day.precipprob,
-    tempMin: day.tempmin,
-    tempMax: day.tempmax,
-    timezone: currentWeatherData.timezone,
-  };
-
-
-  renderWeather(selectedDay,isCelsius)
-
-const startOfCurrentHour = new Date();
-  startOfCurrentHour.setMinutes(0, 0, 0);
-
-    currentWeatherData.days[1].hours.forEach((hour, index) => {
-    const hourDate = new Date(hour.datetimeEpoch * 1000);
-
-    if (isBefore(hourDate, startOfCurrentHour)) return;
-    hourlyForecastSection.append(renderHourlyForecast(isCelsius, hour, index));
-    // console.log(currentWeatherData)
-  });
-
-  console.log(currentWeatherData.days[1]);
-  //Render tomorrow's data
-});
-// console.log(formatCityName("london"))
-
-// getData("London");
-
-const toggleBtnContainer = document.querySelector('.temperature-toggle');
-
-toggleBtnContainer.addEventListener('click', async (e) => {
-  const button = e.target.closest('button');
-
-  if (!button || !currentWeatherData) return;
-  if (button.classList.contains('toggle-celsius')) {
-    isCelsius = true;
-  } else {
-    isCelsius = false;
-  }
-
-  renderWeather(currentWeatherData, isCelsius);
-  forecastSection.innerHTML = '';
-  currentWeatherData.days.forEach((day, index) => {
-    forecastSection.append(renderForecast(isCelsius, day, index));
-  });
-});
-
-// const forecastList = document.querySelector('weather-forecast-list');
-const forecastList = document.querySelector('.weather-forecast-list');
-
-forecastList.addEventListener('click', (e) => {
-  const listItem = e.target.closest('li');
-
-  if (!listItem || !currentWeatherData) return;
-
-  const selectedIndex = listItem.dataset.day;
-  const day = currentWeatherData.days[selectedIndex];
-
-  // console.log("current weather: ", currentWeatherData)
-  // console.log("Selected weather: ", day)
-
-  selectedDay = {
-    city: currentWeatherData.city,
-    currentTemp: day.temp,
-    date: day.datetime,
-    hours: day.hours,
-    humidity: day.humidity,
-    windSpeed: day.windspeed,
-    feelsLike: day.feelslike,
-    conditions: day.conditions,
-    precipProb: day.precipprob,
-    tempMin: day.tempmin,
-    tempMax: day.tempmax,
-    timezone: currentWeatherData.timezone,
-  };
-
-  renderWeather(selectedDay, isCelsius);
-
-    console.log("test: ", selectedDay)
-
-  // console.log(selectedDay)
-  // console.log(selectedDay.hours)
-
-  weatherMetricsSection.innerHTML = WeatherMetrics(selectedDay, isCelsius)
+//   selectedDay = {
+//     city: currentWeatherData.city,
+//     currentTemp: day.temp,
+//     date: day.datetime,
+//     hours: day.hours,
+//     humidity: day.humidity,
+//     windSpeed: day.windspeed,
+//     feelsLike: day.feelslike,
+//     conditions: day.conditions,
+//     precipProb: day.precipprob,
+//     tempMin: day.tempmin,
+//     tempMax: day.tempmax,
+//     timezone: currentWeatherData.timezone,
+//   };
 
 
-  hourlyForecastSection.innerHTML = '';
-  const now = new Date();
+//   renderWeather(selectedDay,isCelsius)
 
-  selectedDay.hours.forEach((hour, index) => {
-    const hourDate = new Date(hour.datetimeEpoch * 1000) - 3600;
+// const startOfCurrentHour = new Date();
+//   startOfCurrentHour.setMinutes(0, 0, 0);
 
-    if (isBefore(hourDate, now)) return;
+//     currentWeatherData.days[1].hours.forEach((hour, index) => {
+//     const hourDate = new Date(hour.datetimeEpoch * 1000);
 
-    hourlyForecastSection.append(renderHourlyForecast(isCelsius, hour, index));
-  });
+//     if (isBefore(hourDate, startOfCurrentHour)) return;
+//     hourlyForecastSection.append(renderHourlyForecast(isCelsius, hour, index));
+//     // console.log(currentWeatherData)
+//   });
+
+//   console.log(currentWeatherData.days[1]);
+//   //Render tomorrow's data
+// });
+// // console.log(formatCityName("london"))
+
+// // getData("London");
+
+// const toggleBtnContainer = document.querySelector('.temperature-toggle');
+
+// toggleBtnContainer.addEventListener('click', async (e) => {
+//   const button = e.target.closest('button');
+
+//   if (!button || !currentWeatherData) return;
+//   if (button.classList.contains('toggle-celsius')) {
+//     isCelsius = true;
+//   } else {
+//     isCelsius = false;
+//   }
+
+//   renderWeather(currentWeatherData, isCelsius);
+//   forecastSection.innerHTML = '';
+//   currentWeatherData.days.forEach((day, index) => {
+//     forecastSection.append(renderForecast(isCelsius, day, index));
+//   });
+// });
+
+// // const forecastList = document.querySelector('weather-forecast-list');
+// const forecastList = document.querySelector('.weather-forecast-list');
+
+// forecastList.addEventListener('click', (e) => {
+//   const listItem = e.target.closest('li');
+
+//   if (!listItem || !currentWeatherData) return;
+
+//   const selectedIndex = listItem.dataset.day;
+//   const day = currentWeatherData.days[selectedIndex];
+
+//   // console.log("current weather: ", currentWeatherData)
+//   // console.log("Selected weather: ", day)
+
+//   selectedDay = {
+//     city: currentWeatherData.city,
+//     currentTemp: day.temp,
+//     date: day.datetime,
+//     hours: day.hours,
+//     humidity: day.humidity,
+//     windSpeed: day.windspeed,
+//     feelsLike: day.feelslike,
+//     conditions: day.conditions,
+//     precipProb: day.precipprob,
+//     tempMin: day.tempmin,
+//     tempMax: day.tempmax,
+//     timezone: currentWeatherData.timezone,
+//   };
+
+//   renderWeather(selectedDay, isCelsius);
+
+//     console.log("test: ", selectedDay)
+
+//   // console.log(selectedDay)
+//   // console.log(selectedDay.hours)
+
+//   weatherMetricsSection.innerHTML = WeatherMetrics(selectedDay, isCelsius)
+
+
+//   hourlyForecastSection.innerHTML = '';
+//   const now = new Date();
+
+//   selectedDay.hours.forEach((hour, index) => {
+//     const hourDate = new Date(hour.datetimeEpoch * 1000) - 3600;
+
+//     if (isBefore(hourDate, now)) return;
+
+//     hourlyForecastSection.append(renderHourlyForecast(isCelsius, hour, index));
+//   });
 });

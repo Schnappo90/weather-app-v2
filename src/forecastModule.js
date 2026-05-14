@@ -56,3 +56,8 @@ export function renderForecast(isCelcius, {
   // Render to DOM
 //   forecastList.append(listItem);
 }
+
+export function renderBlankCard() {
+    const listItem = document.createElement("li");
+    return listItem
+}

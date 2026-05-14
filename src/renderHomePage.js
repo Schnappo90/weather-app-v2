@@ -1,27 +1,25 @@
 import { renderHeader } from './renderHeader.js';
 import { renderHero } from './renderHero.js';
-import { renderCurrentWeatherMain } from './renderCurrentWeatherMain.js'
+import { renderCurrentWeatherMain } from './renderCurrentWeatherMain.js';
 import { renderHourlyForecastList } from './renderHourlyForecast.js';
-import { WeatherMetrics } from './renderWeatherMetrics.js'
+import { WeatherMetrics } from './renderWeatherMetrics.js';
 import loadingIcon from './icons/icon-loading.svg';
+import { renderDailyForecast } from './renderDailyForecast.js';
 // import { renderForecast } from './forecastModule.js';
-
 
 export const renderHomePage = (weatherData, isCelsius, index = 0) => {
   const app = document.querySelector('.app');
-  app.innerHTML = "";
   let content;
-  if(!weatherData) {
-
+  if (!weatherData) {
     content = `  <section class="current-weather skeleton" aria-labelledby="current-weather-heading">
 
                     <img class="spin" src="${loadingIcon}" alt="">
                     <p>Loading</p>
 
 
-                </section>`
+                </section>`;
   } else {
- content = WeatherMetrics(weatherData, isCelsius);
+    content = WeatherMetrics(weatherData, isCelsius);
   }
 
   app.innerHTML = `
@@ -29,7 +27,13 @@ export const renderHomePage = (weatherData, isCelsius, index = 0) => {
     ${renderHero()}
     <main class="main-content">
       <div class="dashboard-left">
-      ${weatherData ? renderCurrentWeatherMain(weatherData, isCelsius) : "No data to display"} 
+      ${weatherData ? renderCurrentWeatherMain(weatherData, isCelsius) : 'No data to display'} 
+      ${content}
+            <section class="weather-forecast">
+                    <h3>Daily forecast</h3>
+                    <ul class="weather-forecast-list">
+                    </ul>
+            </section>
       </div>
       <div class="dashboard-right">
         <section class="weather-hourly-forecast">
@@ -40,9 +44,8 @@ export const renderHomePage = (weatherData, isCelsius, index = 0) => {
       </div>
     </main>
   `;
-  if(weatherData) {
-    renderHourlyForecastList(weatherData.days[index].hours)
-}
-console.log(weatherData)
+  if (weatherData) {
+    renderHourlyForecastList(weatherData.days[index].hours, isCelsius);
+    renderDailyForecast(weatherData.days, isCelsius);
+  }
 };
-

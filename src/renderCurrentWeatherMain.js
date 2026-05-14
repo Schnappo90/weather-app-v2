@@ -1,4 +1,5 @@
 import { formatCityName, formatDate, convertTemperature } from './utils/format.js';
+import { icons, bg } from "./icons.js";
 
 
 export function renderCurrentWeatherMain(data, isCelsius) {
@@ -13,7 +14,7 @@ export function renderCurrentWeatherMain(data, isCelsius) {
     } = data;
 
     return ` 
-                  <section class="current-weather skeleton" aria-labelledby="current-weather-heading">
+                  <section class="current-weather" aria-labelledby="current-weather-heading">
 
                     <div class="current-weather__display-left">
                         <h2 id="current-weather-heading" class="visually-hidden">
@@ -33,7 +34,7 @@ export function renderCurrentWeatherMain(data, isCelsius) {
 
                             <div class="current-weather__icon">
                                 <span class="material-symbols-outlined" aria-hidden="true">
-                                    <img class="current-weather__main-icon" src="./icons/icon-sunny.webp">
+                                    <img class="current-weather__main-icon" src="${icons[conditions]}">
                                 </span>
                             </div>
 
@@ -75,5 +76,7 @@ export function renderCurrentWeatherMain(data, isCelsius) {
                         </div>
 
                     </div>
+                    </section>
 `
 }
+

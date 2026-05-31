@@ -1,5 +1,13 @@
-import { formatCityName, formatDate, convertTemperature } from './utils/format.js';
+import { formatCityName, formatDate, convertTemperature, formatMainDate } from './utils/format.js';
 import { icons, bg } from "./icons.js";
+
+const event = new Date();
+formatDate(event)
+
+console.log(event);
+const currentTime = event.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+
+const todayDate = formatMainDate(event)
 
 
 export function renderCurrentWeatherMain(data, isCelsius) {
@@ -25,7 +33,7 @@ export function renderCurrentWeatherMain(data, isCelsius) {
                             ${formatCityName(city)}
                         </p>
                         <p class="current-weather__local-time">
-                            Friday 8 May 2026, 3:20pm
+                            ${todayDate} ${currentTime}
                         </p>
                     </div>
 

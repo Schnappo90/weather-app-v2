@@ -7,12 +7,17 @@ export function renderForecast(isCelcius, {
     tempmax,
     datetime,
     // precipprob
-}, index) {
+} = {}, index) {
     // const forecastList = document.querySelector(".forecast__list");
 
+  let isSkeleton = !datetime;
   // Create elements
   const listItem = document.createElement("li");
   listItem.dataset.day = index;
+
+  if(isSkeleton) {
+    listItem.classList.add("skeleton");
+  }
 
   const article = document.createElement("article");
   article.classList.add("forecast-card");
@@ -55,9 +60,4 @@ export function renderForecast(isCelcius, {
 
   // Render to DOM
 //   forecastList.append(listItem);
-}
-
-export function renderBlankCard() {
-    const listItem = document.createElement("li");
-    return listItem
 }

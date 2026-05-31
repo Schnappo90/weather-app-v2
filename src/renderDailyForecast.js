@@ -1,25 +1,21 @@
-import { renderForecast, renderBlankCard } from "./forecastModule.js";
+import { renderForecast } from "./forecastModule.js";
 
 export function renderDailyForecast(weatherData, isCelsius) {
-  const list = document.querySelector('.weather-forecast-list');
+  const list = document.querySelector('.daily-forecast-list');
 
 //   console.log(list);
 
-//   console.log(weatherData)
+//   console.log("weather data object: ", weatherData)
   list.innerHTML = ``;
 
   const fragment = document.createDocumentFragment();
 
     for(let i = 0; i < 7; i++) {
-        if(!weatherData) {
-            console.log(weatherData)
-            const item = renderBlankCard();
-            fragment.append(item)
-        } else {
-            const item = renderForecast(isCelsius, weatherData[i]);
+        // console.log("render forecast test: ", weatherData[i])
+            const item = renderForecast(isCelsius, weatherData[i], i);
             fragment.appendChild(item);
             // console.log(weatherData.days[i])
-        }
+        
     }
 
     list.appendChild(fragment)

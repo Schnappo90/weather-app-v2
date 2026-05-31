@@ -52,7 +52,7 @@ const getData = async (city) => {
 
 function removeSkeleton() {
   const cards = document.querySelectorAll('.skeleton');
-  const items = document.querySelectorAll('.weather-forecast-list li');
+  const items = document.querySelectorAll('.daily-forecast-list li');
 
   cards.forEach((item) => {
     item.classList.remove('skeleton');
@@ -66,7 +66,7 @@ function removeSkeleton() {
 function addSkeleton() {
   const currentWeatherSection = document.querySelector('.current-weather');
   const items = document.querySelectorAll('.weather-metrics__item');
-  const cards = document.querySelectorAll('.weather-forecast-list li');
+  const cards = document.querySelectorAll('.daily-forecast-list li');
 
   items.forEach((item) => item.classList.add('skeleton'));
   cards.forEach((item) => item.classList.add('skeleton'));
@@ -80,11 +80,12 @@ function addSkeleton() {
 
 const form = document.querySelector('form');
 const userCityInput = document.querySelector('input');
-const forecastSection = document.querySelector('.weather-forecast-list');
+const forecastSection = document.querySelector('.daily-forecast-list');
 const hourlyForecastSection = document.querySelector(
   '.weather-hourly-forecast-list'
 );
-const mainSection = document.querySelector('.main-content')
+const mainSection = document.querySelector('.main-content');
+const weatherMetricsSection = document.querySelector('.weather-metrics');
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -92,157 +93,69 @@ form.addEventListener('submit', async (e) => {
   city = userCityInput.value.trim();
 
   let skeletonTimer = setTimeout(() => {
-    mainSection.append(skeleton())
+    mainSection.innerHTML = skeleton();
   }, 500);
 
   currentWeatherData = await getData(city);
 
-  clearTimeout(skeletonTimer); // cancel skeleton if data arrived in time
+  clearTimeout(skeletonTimer); 
   removeSkeleton();
   updateModules(currentWeatherData, isCelsius);
   form.reset();
+}); // <--- THE FORM SUBMIT ENDS HERE NOW!
 
-  // =================== TESTING =========================
 
-  //  =================== TESTING =========================
+// =========================================================
+// EVENT LISTENER 2: Temperature Toggle (Independent)
+// =========================================================
+const toggleBtnContainer = document.querySelector('.temperature-toggle');
 
-  //   currentWeatherData.days.forEach((day, index) => {
-  //     if (index >= 7) return;
-  //     forecastSection.append(renderForecast(isCelsius, day, index));
-  //   });
+toggleBtnContainer.addEventListener('click', async (e) => {
+  const button = e.target.closest('button');
 
-  //   console.log("Current weather data: ", currentWeatherData);
+  if (!button || !currentWeatherData) return; // Safeguard if no data is loaded yet
+  if (button.classList.contains('toggle-celsius')) {
+    isCelsius = true;
+  } else {
+    isCelsius = false;
+  }
 
-  //   const startOfCurrentHour = new Date();
-  //   startOfCurrentHour.setMinutes(0, 0, 0);
+  updateModules(currentWeatherData, isCelsius);
+});
 
-  //   currentWeatherData.days[0].hours.forEach((hour, index) => {
-  //     const hourDate = new Date(hour.datetimeEpoch * 1000);
 
-  //     if (isBefore(hourDate, startOfCurrentHour)) return;
-  //     hourlyForecastSection.append(renderHourlyForecast(isCelsius, hour, index));
-  //     // console.log(currentWeatherData)
-  //   });
+// =========================================================
+// EVENT LISTENER 3: Forecast List Click (Independent)
+// =========================================================
+// Change the listener to target 'mainSection' instead of 'forecastList'
+mainSection.addEventListener('click', (e) => {
+  // Check if the click happened on or inside a forecast card <li>
+  // by searching for it inside the specific wrapper class
+  const listItem = e.target.closest('.daily-forecast-list li');
 
-  //   if (hourlyForecastSection.childElementCount < 9) {
-  //     const p = document.createElement('p');
-  //     p.textContent = 'See more weather for tomorrow';
-  //     p.classList.add('last-list-item');
+  // If the user clicked somewhere else in the main section, or data isn't loaded yet, get out
+  if (!listItem || !currentWeatherData) return;
 
-  //     hourlyForecastSection.append(p);
-  //   }
-  // });
+  // From here down, your exact logic remains perfectly intact!
+  const selectedIndex = listItem.dataset.day;
+  const day = currentWeatherData.days[selectedIndex];
 
-  // hourlyForecastSection.addEventListener('click', (e) => {
-  //   const target = e.target.closest('.last-list-item');
-  //   if (!target) return;
+  selectedDay = {
+    city: currentWeatherData.city,
+    currentTemp: day.temp,
+    date: day.datetime,
+    hours: day.hours,
+    days: currentWeatherData.days,
+    humidity: day.humidity,
+    windSpeed: day.windspeed,
+    feelsLike: day.feelslike,
+    conditions: day.conditions,
+    precipProb: day.precipprob,
+    tempMin: day.tempmin,
+    tempMax: day.tempmax,
+    timezone: currentWeatherData.timezone,
+  };
 
-  //   const selectedIndex = 1;
-  //   const day = currentWeatherData.days[selectedIndex];
-
-  //   // console.log("current weather: ", currentWeatherData)
-  //   // console.log("Selected weather: ", day)
-
-  //   selectedDay = {
-  //     city: currentWeatherData.city,
-  //     currentTemp: day.temp,
-  //     date: day.datetime,
-  //     hours: day.hours,
-  //     humidity: day.humidity,
-  //     windSpeed: day.windspeed,
-  //     feelsLike: day.feelslike,
-  //     conditions: day.conditions,
-  //     precipProb: day.precipprob,
-  //     tempMin: day.tempmin,
-  //     tempMax: day.tempmax,
-  //     timezone: currentWeatherData.timezone,
-  //   };
-
-  //   renderWeather(selectedDay,isCelsius)
-
-  // const startOfCurrentHour = new Date();
-  //   startOfCurrentHour.setMinutes(0, 0, 0);
-
-  //     currentWeatherData.days[1].hours.forEach((hour, index) => {
-  //     const hourDate = new Date(hour.datetimeEpoch * 1000);
-
-  //     if (isBefore(hourDate, startOfCurrentHour)) return;
-  //     hourlyForecastSection.append(renderHourlyForecast(isCelsius, hour, index));
-  //     // console.log(currentWeatherData)
-  //   });
-
-  //   console.log(currentWeatherData.days[1]);
-  //   //Render tomorrow's data
-  // });
-  // // console.log(formatCityName("london"))
-
-  // // getData("London");
-
-  // const toggleBtnContainer = document.querySelector('.temperature-toggle');
-
-  // toggleBtnContainer.addEventListener('click', async (e) => {
-  //   const button = e.target.closest('button');
-
-  //   if (!button || !currentWeatherData) return;
-  //   if (button.classList.contains('toggle-celsius')) {
-  //     isCelsius = true;
-  //   } else {
-  //     isCelsius = false;
-  //   }
-
-  //   renderWeather(currentWeatherData, isCelsius);
-  //   forecastSection.innerHTML = '';
-  //   currentWeatherData.days.forEach((day, index) => {
-  //     forecastSection.append(renderForecast(isCelsius, day, index));
-  //   });
-  // });
-
-  // // const forecastList = document.querySelector('weather-forecast-list');
-  // const forecastList = document.querySelector('.weather-forecast-list');
-
-  // forecastList.addEventListener('click', (e) => {
-  //   const listItem = e.target.closest('li');
-
-  //   if (!listItem || !currentWeatherData) return;
-
-  //   const selectedIndex = listItem.dataset.day;
-  //   const day = currentWeatherData.days[selectedIndex];
-
-  //   // console.log("current weather: ", currentWeatherData)
-  //   // console.log("Selected weather: ", day)
-
-  //   selectedDay = {
-  //     city: currentWeatherData.city,
-  //     currentTemp: day.temp,
-  //     date: day.datetime,
-  //     hours: day.hours,
-  //     humidity: day.humidity,
-  //     windSpeed: day.windspeed,
-  //     feelsLike: day.feelslike,
-  //     conditions: day.conditions,
-  //     precipProb: day.precipprob,
-  //     tempMin: day.tempmin,
-  //     tempMax: day.tempmax,
-  //     timezone: currentWeatherData.timezone,
-  //   };
-
-  //   renderWeather(selectedDay, isCelsius);
-
-  //     console.log("test: ", selectedDay)
-
-  //   // console.log(selectedDay)
-  //   // console.log(selectedDay.hours)
-
-  //   weatherMetricsSection.innerHTML = WeatherMetrics(selectedDay, isCelsius)
-
-  //   hourlyForecastSection.innerHTML = '';
-  //   const now = new Date();
-
-  //   selectedDay.hours.forEach((hour, index) => {
-  //     const hourDate = new Date(hour.datetimeEpoch * 1000) - 3600;
-
-  //     if (isBefore(hourDate, now)) return;
-
-  //     hourlyForecastSection.append(renderHourlyForecast(isCelsius, hour, index));
-  //   });
+  console.log("Selected Day Obj: ", selectedDay);
+  updateModules(selectedDay, isCelsius, selectedIndex);
 });

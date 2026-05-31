@@ -1,8 +1,9 @@
 import { renderHourlyForecast } from './hourlyModule.js';
 
-export function renderHourlyForecastList(hours, isCelsius) {
+export function renderHourlyForecastList(hours, isCelsius, localTime) {
   const list = document.querySelector('.weather-hourly-forecast-list');
-
+// console.log("HOURS OBJECT:")
+// console.log(hours)
   // clear old content
   list.innerHTML = '';
 

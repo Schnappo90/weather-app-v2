@@ -484,7 +484,7 @@ h3 {
     font-family: var(--font-family-title);
 }
 
-.weather-forecast-list {
+.daily-forecast-list {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -498,7 +498,7 @@ h3 {
     overflow: scroll;
 }
 
-.weather-forecast-list li,
+.daily-forecast-list li,
 .weather-hourly-forecast-list li {
     cursor: pointer;
     transition: background-color 0.15s ease-in;
@@ -507,7 +507,7 @@ h3 {
 
 }
 
-.weather-forecast-list li {
+.daily-forecast-list li {
     padding: var(--space-xs);
     height: 140px;
     border: 1px solid var(--color-neutral-600);
@@ -520,12 +520,12 @@ h3 {
     /* height: 60px; */
 }
 
-.weather-forecast-list li:hover,
+.daily-forecast-list li:hover,
 .weather-hourly-forecast-list li:hover {
     background-color: var(--color-card-background);
 }
 
-.weather-forecast-list .forecast-card {
+.daily-forecast-list .forecast-card {
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -541,7 +541,7 @@ h3 {
     align-items: center;
 }
 
-.weather-forecast-list .forecast-card__temperature-group {
+.daily-forecast-list .forecast-card__temperature-group {
     width: 100%;
     display: flex;
     justify-content: space-between;
@@ -636,4 +636,9 @@ body > div > main > div.dashboard-left > section.weather-forecast > ul > li > ar
 .last-list-item {
     height: 100%;
     text-align: center;
+}
+
+.temperature-toggle__button {
+    color: white;
+    font-weight: 500;
 }

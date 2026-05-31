@@ -1,6 +1,6 @@
 export function skeleton() {
     return `
-    <!-- 
+    
             <div class="dashboard-left">
 
                 <section class="current-weather skeleton" aria-labelledby="current-weather-heading">
@@ -114,6 +114,6 @@ export function skeleton() {
                         </li>
                     </ul>
                 </section>
-            </div> -->
+            </div>
         </main>`
 }
